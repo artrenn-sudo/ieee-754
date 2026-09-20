@@ -29,9 +29,15 @@ float ieee_754(uint32_t const data) {
     float value = 0.0f;
     // This will fail the tests. Students should do the proper IEEE-754 calculation per assignment
     // using the 32 bit 'data' value passed into this function.
+    // Extract sign bit (bit 31): 0 = positive, 1 = negative
     uint32_t const sign_bit = (data >> 31) & 1U;
+
+    // Extract 8-bit biased exponent (bits 23-30) and subtract bias (127)
     uint32_t const biased_exponent = (data >> mantissa_width) & 0xFFU;
     int32_t const exponent = static_cast<int32_t>(biased_exponent) - static_cast<int32_t>(bias);
+
+    // Extract 23-bit mantissa (bits 0-22) using bitmask
+    uint32_t const mantissa_bits = data & ((1U << mantissa_width) - 1U);
 
     return value;
 }
