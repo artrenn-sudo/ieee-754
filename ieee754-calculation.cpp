@@ -39,6 +39,16 @@ float ieee_754(uint32_t const data) {
     // Extract 23-bit mantissa (bits 0-22) using bitmask
     uint32_t const mantissa_bits = data & ((1U << mantissa_width) - 1U);
 
+    // Calculate decimal fraction by summing 2^(-i) for each set bit in mantissa
+    float mantissa_fraction = 0.0f;
+    float weight = 0.5f;
+    for (int32_t i = mantissa_width - 1; i >= 0; --i) {
+        if ((mantissa_bits >> i) & 1U) {
+            mantissa_fraction += weight;
+        }
+        weight *= 0.5f;
+    }
+
     return value;
 }
 
