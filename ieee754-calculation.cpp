@@ -30,6 +30,8 @@ float ieee_754(uint32_t const data) {
     // This will fail the tests. Students should do the proper IEEE-754 calculation per assignment
     // using the 32 bit 'data' value passed into this function.
     uint32_t const sign_bit = (data >> 31) & 1U;
+    uint32_t const biased_exponent = (data >> mantissa_width) & 0xFFU;
+    int32_t const exponent = static_cast<int32_t>(biased_exponent) - static_cast<int32_t>(bias);
 
     return value;
 }
