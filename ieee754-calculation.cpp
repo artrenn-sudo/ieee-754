@@ -26,10 +26,11 @@ uint8_t const bias = 127U;
  * Students should create or add any functions or classes they may need.
  */
 float ieee_754(uint32_t const data) {
-    float value;
+    float value = 0.0f;
     // This will fail the tests. Students should do the proper IEEE-754 calculation per assignment
     // using the 32 bit 'data' value passed into this function.
-    value = 1.23;
+    uint32_t const sign_bit = (data >> 31) & 1U;
+
     return value;
 }
 
