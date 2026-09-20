@@ -49,6 +49,10 @@ float ieee_754(uint32_t const data) {
         weight *= 0.5f;
     }
 
+    // Combine sign, normalized mantissa (1.0 + fraction), and exponent into final float value
+    float const sign = (sign_bit == 1U) ? -1.0f : 1.0f;
+    value = sign * (1.0f + mantissa_fraction) * pow(2.0f, exponent);
+
     return value;
 }
 
