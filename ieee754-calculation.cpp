@@ -25,6 +25,19 @@ uint8_t const bias = 127U;
  * Students should create or add any data structures needed.
  * Students should create or add any functions or classes they may need.
  */
+// Calculate decimal fraction by summing 2^(-i) for each set bit in mantissa
+float calculate_mantissa_fraction(uint32_t const mantissa_bits) {
+    float mantissa_fraction = 0.0f;
+    float weight = 0.5f;
+    for (int32_t i = mantissa_width - 1; i >= 0; --i) {
+        if ((mantissa_bits >> i) & 1U) {
+            mantissa_fraction += weight;
+        }
+        weight *= 0.5f;
+    }
+    return mantissa_fraction;
+}
+
 float ieee_754(uint32_t const data) {
     float value = 0.0f;
     // This will fail the tests. Students should do the proper IEEE-754 calculation per assignment
@@ -39,15 +52,8 @@ float ieee_754(uint32_t const data) {
     // Extract 23-bit mantissa (bits 0-22) using bitmask
     uint32_t const mantissa_bits = data & ((1U << mantissa_width) - 1U);
 
-    // Calculate decimal fraction by summing 2^(-i) for each set bit in mantissa
-    float mantissa_fraction = 0.0f;
-    float weight = 0.5f;
-    for (int32_t i = mantissa_width - 1; i >= 0; --i) {
-        if ((mantissa_bits >> i) & 1U) {
-            mantissa_fraction += weight;
-        }
-        weight *= 0.5f;
-    }
+    // Calculate decimal fraction using modular helper function
+    float const mantissa_fraction = calculate_mantissa_fraction(mantissa_bits);
 
     // Combine sign, normalized mantissa (1.0 + fraction), and exponent into final float value
     float const sign = (sign_bit == 1U) ? -1.0f : 1.0f;
